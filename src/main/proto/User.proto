@@ -1,0 +1,34 @@
+syntax = "proto3";
+
+option java_package = "com.example.grpc.user";
+option java_multiple_files = true;
+
+service UserService {
+    rpc getUsers (Empty) returns (UserList);
+    rpc addUser(User) returns (Status);
+    rpc deleteUser(UserID) returns (Status);
+    rpc updateUser(User) returns (Status);
+}
+
+message User {
+   int32 id=1;
+   string name=2;
+   string email=3;
+}
+
+message Empty{
+   
+}
+
+message UserID {
+  int32 id=1;
+}
+
+message Status {
+   string status=1;
+   string code=2;
+}
+
+message UserList {
+   repeated User users=1;
+}
